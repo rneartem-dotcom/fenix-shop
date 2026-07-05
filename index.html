@@ -1,0 +1,884 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fenix PUBG Mobile SHOP — Буст, Услуги, Магазин</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a0a0f;
+            color: #d0c9b8;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* ШАПКА */
+        header {
+            background: #0d0d14;
+            border-bottom: 2px solid #7c5cfc;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #7c5cfc;
+            text-shadow: 0 0 16px #7c5cfc55;
+        }
+
+        .logo span { color: #fff; }
+
+        nav a {
+            color: #999;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: #7c5cfc; }
+
+        /* ГЕРОЙ */
+        .hero {
+            background: linear-gradient(180deg, #0d0d14 0%, #0a0a0f 100%);
+            text-align: center;
+            padding: 0;
+            border-bottom: 1px solid #1e1a10;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            opacity: 0.92;
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg, transparent, transparent 3px,
+                rgba(124,92,252,0.03) 3px, rgba(124,92,252,0.03) 4px
+            );
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #1a0d2e;
+            border: 1px solid #7c5cfc;
+            color: #7c5cfc;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 5px 18px;
+            border-radius: 2px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 7vw, 5rem);
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 30px #7c5cfc40;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span { color: #7c5cfc; }
+
+        .hero .sub {
+            font-size: 1rem;
+            color: #6a6050;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+        .btn-primary {
+            background: #7c5cfc;
+            color: #fff;
+            padding: 13px 34px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-primary:hover { background: #6344e0; transform: translateY(-2px); }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #7c5cfc;
+            color: #7c5cfc;
+            padding: 13px 34px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: background 0.2s;
+        }
+
+        .btn-outline:hover { background: #7c5cfc15; }
+
+        /* СЕКЦИИ */
+        section { padding: 70px 40px; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .section-title span { color: #7c5cfc; }
+
+        .section-desc {
+            text-align: center;
+            color: #6a6050;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+
+        /* ГАЙД */
+        .guide { background: #0d0d14; border-top: 1px solid #1e1a10; border-bottom: 1px solid #1e1a10; }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .guide-card {
+            background: #111118;
+            border: 1px solid #1e1a10;
+            padding: 28px 24px;
+            transition: border-color 0.2s;
+        }
+
+        .guide-card:hover { border-color: #7c5cfc; }
+
+        .guide-card .icon { font-size: 2rem; margin-bottom: 14px; }
+
+        .guide-card h3 {
+            color: #7c5cfc;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .guide-card p { color: #6a6050; font-size: 0.88rem; line-height: 1.7; }
+
+        .guide-card ul { list-style: none; margin-top: 10px; }
+        .guide-card ul li { color: #6a6050; font-size: 0.85rem; padding: 5px 0; border-bottom: 1px solid #1a1810; }
+        .guide-card ul li::before { content: '▸ '; color: #7c5cfc; }
+
+        /* ЦЕНЫ */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+
+        .price-card {
+            background: #111118;
+            border: 1px solid #1e1a10;
+            padding: 36px 28px;
+            text-align: center;
+            position: relative;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .price-card:hover { border-color: #7c5cfc; transform: translateY(-4px); }
+        .price-card.hot { border-color: #7c5cfc; }
+
+        .hot-badge {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #7c5cfc;
+            color: #0a0a0f;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 2px;
+        }
+
+        .price-card h3 {
+            color: #fff;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .price-card .price-desc { color: #6a6050; font-size: 0.8rem; margin-bottom: 20px; }
+
+        .price-card .price {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #7c5cfc;
+            margin-bottom: 4px;
+        }
+
+        .price-card .price-unit { color: #4a4030; font-size: 0.8rem; margin-bottom: 24px; }
+
+        .price-card ul { list-style: none; text-align: left; margin-bottom: 28px; }
+        .price-card ul li { color: #8a7a60; font-size: 0.85rem; padding: 7px 0; border-bottom: 1px solid #1a1810; }
+        .price-card ul li::before { content: '✓ '; color: #7c5cfc; font-weight: 700; }
+
+        /* МАГАЗИН */
+        .shop {
+            background: #0d0d14 url('12345.png') center center / cover no-repeat;
+            border-top: 1px solid #1e1a10;
+            border-bottom: 1px solid #1e1a10;
+            position: relative;
+        }
+
+        .shop::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 15, 0.82);
+            pointer-events: none;
+        }
+
+        .shop .section-inner { position: relative; z-index: 1; }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .shop-card {
+            background: #111118;
+            border: 1px solid #1e1a10;
+            text-align: center;
+            padding: 28px 20px;
+            transition: border-color 0.2s, transform 0.2s;
+            position: relative;
+        }
+
+        .shop-card:hover { border-color: #7c5cfc; transform: translateY(-3px); }
+
+        .shop-card .item-icon { font-size: 2.8rem; margin-bottom: 12px; }
+
+        .shop-card .rarity {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 2px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .rarity.common { background: #2a2a2a; color: #aaa; }
+        .rarity.rare { background: #0d2040; color: #4a9eff; }
+        .rarity.epic { background: #1a0d2a; color: #a04aff; }
+        .rarity.legendary { background: #2a1a00; color: #7c5cfc; }
+
+        .shop-card h3 { color: #fff; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 6px; }
+        .shop-card p { color: #6a6050; font-size: 0.78rem; margin-bottom: 16px; line-height: 1.5; }
+
+        .shop-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #7c5cfc;
+            margin-bottom: 14px;
+        }
+
+        .shop-btn {
+            display: block;
+            background: transparent;
+            border: 1px solid #7c5cfc;
+            color: #7c5cfc;
+            padding: 9px 0;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .shop-btn:hover { background: #7c5cfc20; }
+
+        /* КОНТАКТЫ */
+        .contacts-inner {
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+
+        .contact-link {
+            background: #111118;
+            border: 1px solid #1e1a10;
+            color: #d0c9b8;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .contact-link:hover { border-color: #7c5cfc; color: #7c5cfc; }
+
+        /* ФОРМА */
+        .order-form {
+            background: #111118;
+            border: 1px solid #1e1a10;
+            padding: 40px;
+            text-align: left;
+        }
+
+        .order-form h3 {
+            color: #7c5cfc;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .fg { margin-bottom: 16px; }
+        .fg label { display: block; color: #4a4030; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 7px; }
+
+        .fg input, .fg select, .fg textarea {
+            width: 100%;
+            background: #0a0a0f;
+            border: 1px solid #1e1a10;
+            color: #d0c9b8;
+            padding: 11px 14px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+            border-radius: 2px;
+        }
+
+        .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: #7c5cfc; }
+        .fg select option { background: #0a0a0f; }
+        .fg textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+
+        .submit-btn {
+            width: 100%;
+            background: #7c5cfc;
+            color: #0a0a0f;
+            border: none;
+            padding: 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+            border-radius: 2px;
+        }
+
+        .submit-btn:hover { background: #6344e0; }
+
+        /* ФУТЕР */
+        footer {
+            background: #0d0d14;
+            border-top: 1px solid #1e1a10;
+            text-align: center;
+            padding: 24px;
+            font-size: 0.75rem;
+            color: #3a3020;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            header { flex-direction: column; gap: 14px; padding: 15px 20px; }
+            nav a { margin-left: 10px; font-size: 0.75rem; }
+            section { padding: 50px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .order-form { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="logo">FENIX<span> PUBG MOBILE SHOP</span></div>
+        <nav>
+            <a href="#pricing">Цены</a>
+            <a href="#shop">Магазин</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <!-- ГЕРОЙ -->
+    <section class="hero">
+        <img src="Pubgg.png" alt="Fenix PUBG Mobile — Сопровождение" class="hero-img">
+        <div class="hero-content">
+            <div class="hero-btns">
+                <a href="#pricing" class="btn-primary">Заказать буст</a>
+                <a href="#shop" class="btn-outline">Магазин</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЦЕНЫ -->
+    <section id="pricing" style="background: #0a0a0f url('1234.jpg') center center / cover no-repeat; position: relative;">
+        <div style="position:absolute;inset:0;background:rgba(10,10,15,0.82);pointer-events:none;"></div>
+        <div class="section-inner" style="position:relative;z-index:1;">
+            <h2 class="section-title">Услуги и <span>Цены</span></h2>
+            <p class="section-desc">// Буст · Сопровождение · Помощь в режиме //</p>
+            <div class="pricing-grid">
+
+                <div class="price-card">
+                    <h3>Сопровождение</h3>
+                    <div class="price-desc">Играю вместе с тобой</div>
+                    <div class="price">149 ₽</div>
+                    <div class="price-unit">за 1 сессию</div>
+                    <ul>
+                        <li>1 игра вместе с тобой</li>
+                        <li>Защита от других игроков</li>
+                        <li>Безопасная эвакуация</li>
+                        <li>Минимум 10 вещей</li>
+                        <li>Минимальный вынос 6 млн</li>
+                        <li>За хороший отзыв — золотой сет 🥇</li>
+                    </ul>
+                    <a href="#contacts" class="btn-outline" style="display:block;text-align:center;padding:11px 0;font-size:0.8rem;">Заказать</a>
+                </div>
+
+                <div class="price-card hot">
+                    <div class="hot-badge">🔥 Хит</div>
+                    <h3>Буст баланса</h3>
+                    <div class="price-desc">Пополняю твой аккаунт</div>
+                    <div class="price">299 ₽</div>
+                    <div class="price-unit">за услугу</div>
+                    <ul>
+                        <li>Играю на твоём аккаунте</li>
+                        <li>Гарантированно 30 млн</li>
+                        <li>Пополнение вещей минимум 20 слотов</li>
+                        <li>Отчёт после выполнения</li>
+                        <li>За хороший отзыв — золотой сет 🥇</li>
+                    </ul>
+                    <a href="#contacts" class="btn-primary" style="display:block;text-align:center;padding:11px 0;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;border-radius:3px;">Заказать</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Комплект</h3>
+                    <div class="price-desc">Всё в одном</div>
+                    <div class="price">499 ₽</div>
+                    <div class="price-unit">полный пакет</div>
+                    <ul>
+                        <li>Буст баланса на 50 млн</li>
+                        <li>Минимум 50 вещей</li>
+                        <li>Отчёт после выполнения</li>
+                        <li>За хороший отзыв — Full золотой сет 🏆</li>
+                    </ul>
+                    <a href="#contacts" class="btn-outline" style="display:block;text-align:center;padding:11px 0;font-size:0.8rem;">Заказать</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- МАГАЗИН -->
+    <section class="shop" id="shop">
+        <div class="section-inner">
+            <h2 class="section-title">Магазин <span>предметов</span></h2>
+
+            <!-- СЕТЫ -->
+            <p class="section-desc" style="margin-top:30px;">// Сеты //</p>
+            <div class="shop-grid">
+
+                <div class="shop-card">
+                    <div class="item-icon">🥇</div>
+                    <span class="rarity legendary">Легендарный</span>
+                    <h3>Ф6 СТФ</h3>
+                    <p>Полный сет уровня 6 — СТФ.</p>
+                    <div class="shop-price">70 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🐍</div>
+                    <span class="rarity epic">Эпический</span>
+                    <h3>Ф6 КБ</h3>
+                    <p>Полный сет уровня 6 — Кобра.</p>
+                    <div class="shop-price">60 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🎽</div>
+                    <span class="rarity common">Обычный</span>
+                    <h3>Ф6 Обычный</h3>
+                    <p>Полный сет уровня 6 — обычный.</p>
+                    <div class="shop-price">50 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+            </div>
+
+            <!-- БРОНЯ -->
+            <p class="section-desc" style="margin-top:50px;">// Броня //</p>
+            <div class="shop-grid">
+
+                <div class="shop-card">
+                    <div class="item-icon">🛡️</div>
+                    <span class="rarity common">Обычный</span>
+                    <h3>Броня обычная</h3>
+                    <p>Стандартный бронежилет.</p>
+                    <div class="shop-price">25 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">⛑️</div>
+                    <span class="rarity common">Обычный</span>
+                    <h3>Шлем</h3>
+                    <p>Стандартный шлем.</p>
+                    <div class="shop-price">25 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🎒</div>
+                    <span class="rarity common">Обычный</span>
+                    <h3>Рюкзак</h3>
+                    <p>Стандартный рюкзак.</p>
+                    <div class="shop-price">25 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🐍</div>
+                    <span class="rarity rare">Редкий</span>
+                    <h3>Шлем Кобра</h3>
+                    <p>Шлем серии Кобра.</p>
+                    <div class="shop-price">35 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🛡️</div>
+                    <span class="rarity rare">Редкий</span>
+                    <h3>Броня Кобра</h3>
+                    <p>Бронежилет серии Кобра.</p>
+                    <div class="shop-price">35 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🎒</div>
+                    <span class="rarity common">Обычный</span>
+                    <h3>Рюкзак Кобра</h3>
+                    <p>Рюкзак серии Кобра.</p>
+                    <div class="shop-price">25 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">⛑️</div>
+                    <span class="rarity epic">Эпический</span>
+                    <h3>6 Шлем СТФ</h3>
+                    <p>Шлем 6-го уровня серии СТФ.</p>
+                    <div class="shop-price">45 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🛡️</div>
+                    <span class="rarity epic">Эпический</span>
+                    <h3>6 Броня СТФ</h3>
+                    <p>Броник 6-го уровня серии СТФ.</p>
+                    <div class="shop-price">45 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🎒</div>
+                    <span class="rarity common">Обычный</span>
+                    <h3>Рюкзак СТФ</h3>
+                    <p>Рюкзак 6-го уровня.</p>
+                    <div class="shop-price">25 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+            </div>
+
+            <!-- ОРУЖИЯ -->
+            <p class="section-desc" style="margin-top:50px;">// Оружия //</p>
+            <div class="shop-grid">
+
+                <div class="shop-card">
+                    <div class="item-icon">🔫</div>
+                    <span class="rarity legendary">Легендарный</span>
+                    <h3>МК Вышки</h3>
+                    <p>МК уровня вышки.</p>
+                    <div class="shop-price">30 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🐍</div>
+                    <span class="rarity epic">Эпический</span>
+                    <h3>МК Кобра</h3>
+                    <p>МК серии Кобра.</p>
+                    <div class="shop-price">35 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🔫</div>
+                    <span class="rarity epic">Эпический</span>
+                    <h3>МК СТ</h3>
+                    <p>МК серии СТ.</p>
+                    <div class="shop-price">35 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🎯</div>
+                    <span class="rarity rare">Редкий</span>
+                    <h3>АМР Кобра</h3>
+                    <p>АМР серии Кобра.</p>
+                    <div class="shop-price">25 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🎯</div>
+                    <span class="rarity rare">Редкий</span>
+                    <h3>АМР СТ</h3>
+                    <p>АМР серии СТ.</p>
+                    <div class="shop-price">25 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🎯</div>
+                    <span class="rarity legendary">Легендарный</span>
+                    <h3>АМР Вышки</h3>
+                    <p>АМР уровня вышки.</p>
+                    <div class="shop-price">25 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">⭐</div>
+                    <span class="rarity legendary">Легендарный</span>
+                    <h3>Другие оружия вышки</h3>
+                    <p>Другие оружия уровня вышки — по выбору.</p>
+                    <div class="shop-price">60 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+            </div>
+
+            <!-- ОБВЕСЫ -->
+            <p class="section-desc" style="margin-top:50px;">// Обвесы //</p>
+            <div class="shop-grid">
+
+                <div class="shop-card">
+                    <div class="item-icon">🧱</div>
+                    <span class="rarity epic">Эпический</span>
+                    <h3>Освинцованная ткань</h3>
+                    <p>3 штуки в комплекте.</p>
+                    <div class="shop-price">45 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🔭</div>
+                    <span class="rarity rare">Редкий</span>
+                    <h3>Тепловизор</h3>
+                    <p>2 штуки в комплекте.</p>
+                    <div class="shop-price">35 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+                <div class="shop-card">
+                    <div class="item-icon">🔩</div>
+                    <span class="rarity legendary">Легендарный</span>
+                    <h3>Высший обвес</h3>
+                    <p>1 штука.</p>
+                    <div class="shop-price">10 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+            </div>
+
+            <!-- ПИСЬМА -->
+            <p class="section-desc" style="margin-top:50px;">// Письма //</p>
+            <div class="shop-grid" style="max-width:260px;margin:0 auto;">
+
+                <div class="shop-card">
+                    <div class="item-icon">✉️</div>
+                    <span class="rarity epic">Эпический</span>
+                    <h3>Чёрное письмо</h3>
+                    <p>Редкое чёрное письмо.</p>
+                    <div class="shop-price">30 ₽</div>
+                    <a href="#contacts" class="shop-btn">Купить</a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ И ФОРМА -->
+    <section id="contacts">
+        <div class="section-inner">
+            <h2 class="section-title">Связаться и <span>заказать</span></h2>
+            <p class="section-desc">// Отвечаю быстро — обычно в течение 15 минут //</p>
+            <div class="contacts-inner">
+                <div class="contact-links">
+                    <a href="https://t.me/PhoenixPBGM" class="contact-link" target="_blank">✈️ Telegram</a>
+                </div>
+                <div class="order-form">
+                    <h3>// Оставить заявку //</h3>
+                    <div class="form-row">
+                        <div class="fg">
+                            <label>Ваш ID в PUBG</label>
+                            <input type="text" placeholder="Ваш ID">
+                        </div>
+                        <div class="fg">
+                            <label>Telegram</label>
+                            <input type="text" placeholder="@ваш_ник">
+                        </div>
+                    </div>
+                    <div class="fg">
+                        <label>Что вас интересует?</label>
+                        <select>
+                            <option value="">— Выберите услугу или товар —</option>
+                            <optgroup label="Услуги">
+                                <option>Сопровождение — 149 ₽ / сессия</option>
+                                <option>Буст баланса — 299 ₽ (30 млн + 20 слотов вещей)</option>
+                                <option>Комплект — 499 ₽ (50 млн + 50 вещей)</option>
+                            </optgroup>
+                            <optgroup label="Сеты">
+                                <option>Ф6 СТФ — 70 ₽</option>
+                                <option>Ф6 КБ — 60 ₽</option>
+                                <option>Ф6 Обычный — 50 ₽</option>
+                            </optgroup>
+                            <optgroup label="Броня">
+                                <option>Броня обычная — 25 ₽</option>
+                                <option>Шлем — 25 ₽</option>
+                                <option>Рюкзак — 25 ₽</option>
+                                <option>Шлем Кобра — 35 ₽</option>
+                                <option>Броня Кобра — 35 ₽</option>
+                                <option>Рюкзак Кобра — 25 ₽</option>
+                                <option>6 Шлем СТФ — 45 ₽</option>
+                                <option>6 Броня СТФ — 45 ₽</option>
+                                <option>Рюкзак СТФ — 25 ₽</option>
+                            </optgroup>
+                            <optgroup label="Оружия">
+                                <option>МК Вышки — 30 ₽</option>
+                                <option>МК Кобра — 35 ₽</option>
+                                <option>МК СТ — 35 ₽</option>
+                                <option>АМР Кобра — 25 ₽</option>
+                                <option>АМР СТ — 25 ₽</option>
+                                <option>АМР Вышки — 25 ₽</option>
+                                <option>Другие оружия вышки (по выбору) — 60 ₽</option>
+                            </optgroup>
+                            <optgroup label="Обвесы">
+                                <option>Освинцованная ткань x3 — 45 ₽</option>
+                                <option>Тепловизор x2 — 35 ₽</option>
+                                <option>Высший обвес x1 — 10 ₽</option>
+                            </optgroup>
+                            <optgroup label="Письма">
+                                <option>Чёрное письмо — 30 ₽</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label>Дополнительно</label>
+                        <textarea placeholder="Любые пожелания, вопросы..."></textarea>
+                    </div>
+                    <button class="submit-btn" onclick="sendOrder()">Отправить заявку</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        &copy; 2026 MetroRoyale — PUBG Metro Boost &amp; Shop &nbsp;|&nbsp; Не является официальным сайтом PUBG
+    </footer>
+
+    <script>
+        function sendOrder() {
+            const nick = document.querySelector('input[placeholder="Ваш ID"]').value.trim();
+            const contact = document.querySelector('input[placeholder="@ваш_ник"]').value.trim();
+            const service = document.querySelector('select').value;
+            if (!nick || !contact || !service) {
+                alert('⚠ Заполни ник в PUBG, контакт и выбери услугу.');
+                return;
+            }
+            alert('✅ Заявка отправлена! Напишу тебе в течение 15 минут.');
+        }
+
+        // Плавная прокрутка по якорям
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
